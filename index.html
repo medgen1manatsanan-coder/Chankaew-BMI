@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>💗 Cute BML Calculator 💗</title>
+    <style>
+        body {
+            font-family: "Comic Sans MS", "Prompt", sans-serif;
+            background: linear-gradient(135deg, #ffe4f2, #e0f7ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #fff;
+            width: 360px;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.6);
+            text-align: center;
+            border: 4px dashed #ffb6c1;
+        }
+
+        h1 {
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 12px;
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 15px;
+            border: 2px solid #ffd1dc;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(90deg, #ff9acb, #ffb6c1);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 20px;
+            color: #d63384;
+            font-weight: bold;
+            display: none;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎀 BML Calculator 🎀</h1>
+    <div class="subtitle">คำนวณพลังงานพื้นฐานแบบน่ารักๆ 🐱🐰</div>
+
+    <label>เพศ</label>
+    <select id="gender">
+        <option value="female">ผู้หญิง 💖</option>
+        <option value="male">ผู้ชาย 💙</option>
+    </select>
+
+    <label>อายุ (ปี)</label>
+    <input type="number" id="age" placeholder="เช่น 20">
+
+    <label>น้ำหนัก (กก.)</label>
+    <input type="number" id="weight" placeholder="เช่น 50">
+
+    <label>ส่วนสูง (ซม.)</label>
+    <input type="number" id="height" placeholder="เช่น 160">
+
+    <button onclick="calculateBMR()">✨ คำนวณเลย ✨</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="footer">
+        💗 Cute Style Inspired by Kitty & My Melody 💗
+    </div>
+</div>
+
+<script>
+function calculateBMR() {
+    const gender = document.getElementById("gender").value;
+    const age = parseFloat(document.getElementById("age").value);
+    const weight = parseFloat(document.getElementById("weight").value);
+    const height = parseFloat(document.getElementById("height").value);
+
+    if (!age || !weight || !height) {
+        alert("กรอกข้อมูลให้ครบก่อนน้า~ 💕");
+        return;
+    }
+
+    let bmr;
+
+    // Harris-Benedict Formula
+    if (gender === "male") {
+        bmr = 88.36 + (13.4 * weight) + (4.8 * height) - (5.7 * age);
+    } else {
+        bmr = 447.6 + (9.2 * weight) + (3.1 * height) - (4.3 * age);
+    }
+
+    const resultBox = document.getElementById("result");
+    resultBox.style.display = "block";
+    resultBox.innerHTML = `
+        🎀 BML (BMR) ของคุณคือ 🎀<br>
+        💖 <strong>${bmr.toFixed(2)}</strong> kcal / วัน 💖
+    `;
+}
+</script>
+
+</body>
+</html>
